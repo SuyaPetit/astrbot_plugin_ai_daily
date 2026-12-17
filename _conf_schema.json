@@ -1,34 +1,86 @@
 {
   "enabled_sources": {
-    "description": "启用的新闻来源列表（大陆来源推荐直接使用，国际来源需要良好网络）",
+    "description": "启用的新闻来源列表（大陆默认 7 个源均已实测可用，国际源建议配合代理使用）",
     "type": "list",
-    "hint": "🇨🇳大陆来源: qbitai, jiqizhixin, 36kr_ai, huxiu, ifanr, geekpark, infoq_cn, solidot, sspai | 🌐国际来源: hacker_news, arxiv_ai, the_verge_ai, venturebeat_ai, openai_blog, hugging_face_blog, mit_tech_review",
+    "hint": "🇨🇳大陆: qbitai, aiera, infoq_cn, leiphone, ifanr, ithome, tmtpost, oschina, solidot, sspai, v2ex_tech | 🌐国际: hacker_news, arxiv_ai, the_verge_ai, techcrunch_ai, openai_blog, google_ai, deepmind, hugging_face_blog, mit_tech_review, marktechpost, simonwillison, import_ai",
     "default": [
       "qbitai",
-      "jiqizhixin",
-      "36kr_ai",
-      "huxiu",
+      "aiera",
+      "infoq_cn",
+      "leiphone",
       "ifanr",
-      "geekpark",
-      "infoq_cn"
+      "ithome",
+      "tmtpost"
     ]
+  },
+  "custom_sources": {
+    "description": "自定义 RSS 新闻源（每项格式：名称|RSS地址 或 名称|RSS地址|ai）",
+    "type": "list",
+    "hint": "末尾加 |ai 表示仅保留 AI 相关文章。例如：少数派|https://sspai.com/feed|ai",
+    "default": []
   },
   "items_per_source": {
     "description": "每个来源显示的新闻条数",
     "type": "int",
-    "hint": "建议 2-5 条",
+    "hint": "范围 1-10，建议 2-5 条",
     "default": 3
   },
-  "render_image": {
-    "description": "是否将日报渲染为精美图片",
+  "ai_only_filter": {
+    "description": "对综合科技媒体启用 AI 关键词过滤",
     "type": "bool",
-    "hint": "开启后以暗色卡片图片发送，关闭则为纯文字",
+    "hint": "开启后将自动过滤非 AI 资讯（量子位、新智元、ArXiv 等纯 AI 源不受影响）",
     "default": true
   },
-  "ai_summary": {
-    "description": "是否在日报开头附上 AI 智能摘要",
+  "render_image": {
+    "description": "是否将日报渲染为精美卡片图片",
     "type": "bool",
-    "hint": "需要 AstrBot 已配置可用的 LLM 提供商",
+    "hint": "开启后发送渲染图片，失败时自动降级为纯文字",
+    "default": true
+  },
+  "card_theme": {
+    "description": "图片卡片主题风格",
+    "type": "string",
+    "options": [
+      "dark",
+      "light"
+    ],
+    "hint": "dark 为深邃暗夜板岩风格，light 为暖白编辑纸张风格",
+    "default": "dark"
+  },
+  "ai_summary": {
+    "description": "是否在日报开头附上 AI 智能洞察摘要",
+    "type": "bool",
+    "hint": "需要 AstrBot 已配置可用的 LLM 提供商，生成后将随日报一同缓存",
     "default": false
+  },
+  "cache_ttl_minutes": {
+    "description": "日报缓存有效时长（分钟）",
+    "type": "int",
+    "hint": "0 表示禁用缓存；默认 120 分钟，到期后自动获取最新资讯",
+    "default": 120
+  },
+  "enable_schedule": {
+    "description": "是否开启每日定时主动推送",
+    "type": "bool",
+    "hint": "开启后将在指定时间自动向已发送过 /ai日报订阅 的会话推送日报",
+    "default": false
+  },
+  "push_time": {
+    "description": "每日定时推送时间（24小时制 HH:MM）",
+    "type": "string",
+    "hint": "服务器本地时间，例如 09:00",
+    "default": "09:00"
+  },
+  "proxy": {
+    "description": "HTTP/HTTPS 网络代理地址（可选）",
+    "type": "string",
+    "hint": "例如 http://127.0.0.1:7890，主要用于加速访问国际新闻源",
+    "default": ""
+  },
+  "verify_ssl": {
+    "description": "是否校验 HTTPS SSL 证书",
+    "type": "bool",
+    "hint": "默认开启以保障安全；仅在自建代理/中间人证书环境下关闭",
+    "default": true
   }
 }

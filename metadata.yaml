@@ -1,7 +1,7 @@
 name: astrbot_plugin_ai_daily
-desc: AI 日报插件 v2.1，默认使用大陆可访问的 AI 资讯来源（量子位、机器之心、36氪、虎嗅、爱范儿、极客公园、InfoQ 等），支持精美图片渲染、KV 持久化缓存、AI 智能摘要、LLM Tool 注册。
+desc: AI 日报插件 v3.0：大陆优先多源聚合（量子位、新智元、InfoQ、雷峰网、爱范儿、IT之家、钛媒体等），支持定时推送、深浅双色图片卡片、智能缓存、AI 摘要、关键词搜索与自定义 RSS。
 author: AI-Assisted
-version: 2.1.0
+version: "3.0.0"
 display_name: AI 日报
-short_desc: 多源AI资讯聚合（大陆优先），图片渲染+AI摘要+KV缓存
+short_desc: 多源AI资讯聚合（大陆优先），定时推送+图片卡片+AI摘要+搜索+自定义RSS
 astrbot_version: ">=4.9.2"

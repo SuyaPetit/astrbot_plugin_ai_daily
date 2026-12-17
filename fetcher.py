@@ -9,7 +9,6 @@
 
 import asyncio
 import html
-import logging
 import re
 from datetime import datetime
 from email.utils import parsedate_to_datetime
@@ -21,10 +20,7 @@ try:
 except ImportError:  # 允许在无 aiohttp 环境下导入纯解析函数或使用测试替身
     aiohttp = None  # type: ignore[assignment]
 
-try:
-    from astrbot.api import logger
-except ImportError:
-    logger = logging.getLogger("astrbot_plugin_ai_daily")
+from astrbot.api import logger
 
 from .sources import is_ai_related
 
